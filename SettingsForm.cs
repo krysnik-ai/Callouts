@@ -88,7 +88,7 @@ namespace Eplan.EplAddIn.CalloutsT
 
                 this.propGrid.SelectedObject = _current;
 
-                // ВАЖНО: запомним выбранный путь, чтобы SettingsLoader.Load() читал тот же файл
+                //запомним выбранный путь, чтобы SettingsLoader.Load() читал тот же файл
                 SettingsLoader.OverrideSettingsPath = path;
                 SettingsLoader.SaveLastPath(path);
 
@@ -177,8 +177,6 @@ namespace Eplan.EplAddIn.CalloutsT
                 SettingsLoader.OverrideSettingsPath = path;
                 SettingsLoader.SaveLastPath(path);
 
-                //MessageBox.Show(this, "Настройки сохранены.", "Сохранение",
-                //    MessageBoxButtons.OK, MessageBoxIcon.Information);
                 var oldText = btnSave.Text;
                 btnSave.Text = "✓ Сохранено";
                 var revertTimer = new Timer { Interval = 1200 };
@@ -216,7 +214,6 @@ namespace Eplan.EplAddIn.CalloutsT
             }
         }
 
-        // ==== Helpers ====
         private static string SafeFileNameFromPath(string path)
         {
             try { return Path.GetFileName(path); }

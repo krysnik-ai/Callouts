@@ -62,34 +62,6 @@ namespace Eplan.EplAddIn.CalloutsT
                             ViewPlacementHeight = vp.Rectangle.Height;
                             ViewPlacementWidth = vp.Rectangle.Width;
                         }
-                        /*
-                        using (UndoStep undo = new UndoManager().CreateUndoStep())
-                        {
-                            if (ViewPlacementWidth > ViewPlacementHeight)
-                            {
-                                if (Interaction.ISelectedViewPart.Source.Properties["Turbo.Function.NumType"].ToString().Contains("Реле, контакторы")) Interaction.ISelectedViewPart.Properties.INSTANCE_ACTIVE_PROPERTYSET.Set("Turbo_Hor_Rl_Callout");
-                                else if (Interaction.ISelectedViewPart.Source.Properties["Turbo.Function.NumType"].ToString().Contains("Защитные устройства->Общ")) Interaction.ISelectedViewPart.Properties.INSTANCE_ACTIVE_PROPERTYSET.Set("Turbo_Hor_Br_Callout");
-                                else Interaction.ISelectedViewPart.Properties.INSTANCE_ACTIVE_PROPERTYSET.Set(_settings.PropertySetWithCallouts.HorizontalRailPropertySet);
-                            }
-                            else
-                            {
-                                if (Interaction.ISelectedViewPart.Source.Properties["Turbo.Function.NumType"].ToString().Contains("Реле, контакторы")) Interaction.ISelectedViewPart.Properties.INSTANCE_ACTIVE_PROPERTYSET.Set("Turbo_Vert_Rl_Callout");
-                                else if (Interaction.ISelectedViewPart.Source.Properties["Turbo.Function.NumType"].ToString().Contains("Защитные устройства->Общ")) Interaction.ISelectedViewPart.Properties.INSTANCE_ACTIVE_PROPERTYSET.Set("Turbo_Vert_Br_Callout");
-                                else Interaction.ISelectedViewPart.Properties.INSTANCE_ACTIVE_PROPERTYSET.Set(_settings.PropertySetWithCallouts.VerticaRailPropertySet);
-                            }
-                            Interaction.ISelectedViewPart.Properties.INSTANCE_ACTIVE_PROPERTYSET.Set("Определ. пользователем"); // костыль, чтобы после обновления обзора модели не сбрасывались сделанные изменения
-
-                            foreach (PropertyPlacement prop in Interaction.ISelectedViewPart.PropertyPlacements)
-                            {
-                                if (!(prop.DisplayedProperty.AsInt == 20030 || prop.DisplayedProperty.AsInt == 20032 || prop.DisplayedProperty.AsInt == 20004))
-                                {
-                                    prop.Height = Math.Round(_settings.PropertySetWithCallouts.FontHeight / ViewPlacementScale, 1);
-                                }
-                            }
-                            undo.SetUndoDescription("Применить порядок свойств");
-                        }
-                        */
-
                         string strAction = "XGedStartInteractionAction";
                         ActionManager oActionManager = new ActionManager();
                         Eplan.EplApi.ApplicationFramework.Action oAction = oActionManager.FindAction(strAction);
@@ -103,16 +75,6 @@ namespace Eplan.EplAddIn.CalloutsT
                             oContext.AddParameter("PropertyName", _settings.PropertyName);
                             oContext.AddParameter("PropertyID", _settings.PropertyId.ToString());
                             bool bRet = oAction.Execute(oContext);
-                            /*
-                            if (bRet)
-                            {
-                                new Decider().Decide(EnumDecisionType.eOkDecision, "The Action " + oAction.Name + " ended successfully!", "", EnumDecisionReturn.eOK, EnumDecisionReturn.eOK);
-                            }
-                            else
-                            {
-                                new Decider().Decide(EnumDecisionType.eOkDecision, "The Action " + oAction.Name + " ended with errors!", "", EnumDecisionReturn.eOK, EnumDecisionReturn.eOK);
-                            }
-                            */
                             return bRet;
                         }
                         else

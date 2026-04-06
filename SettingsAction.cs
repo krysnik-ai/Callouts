@@ -26,10 +26,6 @@ namespace Eplan.EplAddIn.CalloutsT
                         var owner = new Win32Window(ownerHandle);
                         form.ShowDialog(owner);
                     }
-                    else
-                    {
-                       // form.ShowDialog(); // запасной вариант
-                    }
                 }
             }
             catch (Exception ex)
