@@ -53,14 +53,14 @@ namespace Eplan.EplAddIn.CalloutsT
                                     "</svg>";
             }
             var ribbonBar = new RibbonBar();
-            var tab = ribbonBar.AddTab("Тестирование");
-            var commandGroup = tab.AddCommandGroup("Для тестирования");
+            var tab = ribbonBar.AddTab("AddIns");
+            var commandGroup = tab.AddCommandGroup("Callouts");
             // Третья кнопка выноска с указанием координат
             RibbonIcon ribbonIconCallout = ribbonBar.AddIcon(svgContentCallout);
             RibbonCommandInfo ribbonCommandInfoCalloutFreePosition = new RibbonCommandInfo("Выноска", "Callout")
             {
                 Tooltip = "Добавить свойство на выноске с указанием позиции выноски",
-                Description = "Для одного выделенного элемента обзора модели добавляется свойства, содержащееномер позиции на отдельной выноске",
+                Description = "Для одного выделенного элемента обзора модели добавляется свойства, содержащее значение свойства на отдельной выноске",
                 Icon = ribbonIconCallout,
                 IndexButtonPosition = 0
             };
@@ -73,8 +73,8 @@ namespace Eplan.EplAddIn.CalloutsT
         public bool OnUnregister()
         {
             var ribbonBar = new RibbonBar();
-            var tab = ribbonBar.GetTab("Тестирование");
-            var commandGroup = tab.GetCommandGroup("Для тестирования");
+            var tab = ribbonBar.GetTab("AddIns");
+            var commandGroup = tab.GetCommandGroup("Callouts");
             commandGroup.Remove();
             tab.Remove();
             return true;
