@@ -9,9 +9,9 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyTitle("Eplan.EplAddIn.Callouts")]
 [assembly: AssemblyDescription("Дополнение EPLAN 2025 для работы с обзорами модели")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("ООО «Турбосерв»")]
+[assembly: AssemblyCompany("")]
 [assembly: AssemblyProduct("Eplan.EplAddIn.Callouts")]
-[assembly: AssemblyCopyright("Copyright ©  2025")]
+[assembly: AssemblyCopyright("Tolyantez ©  2025")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 

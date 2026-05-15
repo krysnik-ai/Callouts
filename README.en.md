@@ -22,32 +22,7 @@ The workflow is straightforward: the engineer selects an object in the model ove
 
 - position number callouts
 - user-defined property callouts
-- overview page annotation
 - clean manual placement of linked labels for selected devices
-
-## Repository structure
-
-```text
-CalloutsT
-├─ README.md
-├─ README.en.md
-├─ LICENSE.template
-├─ assets/
-│  └─ callouts-logo.svg
-└─ docs/
-   ├─ ru/
-   │  ├─ ARCHITECTURE.md
-   │  ├─ USER_GUIDE.md
-   │  ├─ PUBLISHING_CHECKLIST.md
-   │  ├─ GITHUB_ABOUT.md
-   │  └─ RELEASE_NOTES_v1.0.0.md
-   └─ en/
-      ├─ ARCHITECTURE.md
-      ├─ USER_GUIDE.md
-      ├─ PUBLISHING_CHECKLIST.md
-      ├─ GITHUB_ABOUT.md
-      └─ RELEASE_NOTES_v1.0.0.md
-```
 
 ## How it works
 
@@ -70,7 +45,7 @@ Opens the settings dialog where the property, font size, layer, and JSON file pa
 
 Supported parameters:
 
-- **PropertyName**: EPLAN property name, for example `Turbo.Function.NumPos1`
+- **PropertyName**: EPLAN property name (used only for user-defined properties), for example `Turbo.Function.NumPos1`
 - **PropertyId**: numeric EPLAN property ID, for example `20008`
 - **FontSize**: text height in mm
 - **Layer**: graphical layer used for callout lines
@@ -90,22 +65,15 @@ Example:
 
 - [Architecture](docs/en/ARCHITECTURE.md)
 - [User Guide](docs/en/USER_GUIDE.md)
-- [Publishing Checklist](docs/en/PUBLISHING_CHECKLIST.md)
-- [GitHub About](docs/en/GITHUB_ABOUT.md)
-- [Release Notes v1.0.0](docs/en/RELEASE_NOTES_v1.0.0.md)
 
 ## Russian version
 
 For the primary Russian documentation, see [README.md](README.md) and the [docs/ru](docs/ru/) folder.
 
-## Recommended release polish
+## Development environment settings
 
-- rename any remaining internal ribbon labels if test wording is still present
-- add real EPLAN screenshots
-- document build prerequisites and supported EPLAN API versions
-- replace the license template with the final license
-- publish changelog and release tags
+.NET Framework 4.8.1 development environment C# 7.3
 
-## Status
+## EPLAN Version
 
-The project is already at the stage of a working tool with publication-ready documentation for GitHub.
+The add-in was developed for EPLAN API 2025 and has been tested and is functional on EPLAN 2026. Functionality on other software versions has not been verified.

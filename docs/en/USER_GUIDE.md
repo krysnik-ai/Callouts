@@ -6,7 +6,7 @@
 
 CalloutsT lets you place a linked property callout on a selected model overview object in EPLAN.
 
-Instead of relying only on automatic placement, the user explicitly chooses where the callout text should appear.
+User explicitly chooses where the callout text should appear.
 
 ## Before you start
 
@@ -43,13 +43,13 @@ Open **Настройки** from the ribbon.
 Available parameters:
 
 ### PropertyName
-Use this when you want to reference an EPLAN property by name.
+Used only for user-defined properties that cannot be specified by number.
 
 Example:  
 `Turbo.Function.NumPos1`
 
 ### PropertyId
-Use this when you want to reference an EPLAN property by numeric identifier.
+Used for standard EPLAN properties. If the "PropertyName" field is filled in, "PropertyId" is ignored.
 
 Example:  
 `20008`
@@ -74,8 +74,6 @@ The add-in resolves the settings file in the following order:
 2. last saved path from registry
 3. `settings.json` next to the add-in DLL
 4. `settings.json` in the user's Documents folder
-
-This is convenient for both portable deployment and workstation-specific configuration.
 
 ## Example JSON
 
@@ -111,10 +109,4 @@ Verify the JSON file path and confirm that the file contains valid JSON.
 ## Practical recommendations
 
 - use a dedicated graphical layer for callout lines
-- standardize font size at the project-template level
-- document which property is used for callouts in your company template
 - if several engineers use the add-in, include the shared JSON in your internal deployment package
-
-## Current version focus
-
-The current version is focused on manual callout placement for selected overview objects. It is intended for controlled engineering annotation, not for bulk automatic generation.
