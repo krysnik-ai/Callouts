@@ -39,7 +39,7 @@ if exist "%OUT%" goto locked
 
 "%CSC%" /nologo /utf8output /target:library /platform:x64 /codepage:65001 /optimize+ /debug:pdbonly ^
   %REFS% ^
-  /r:System.dll /r:System.Core.dll /r:System.Configuration.dll /r:System.Web.Extensions.dll ^
+  /r:System.dll /r:System.Core.dll /r:System.Web.Extensions.dll ^
   /r:System.Windows.Forms.dll /r:System.Drawing.dll %SIGN% ^
   /out:"%OUT%" ^
   "%HERE%*.cs" ^

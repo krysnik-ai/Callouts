@@ -91,7 +91,6 @@
     </Reference>
     <Reference Include="PresentationCore" />
     <Reference Include="System" />
-    <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
@@ -109,11 +108,6 @@
     <Compile Include="ClassForSettings.cs" />
     <Compile Include="Interaction.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Properties\Callouts.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTimeSharedInput>True</DesignTimeSharedInput>
-      <DependentUpon>Callouts.settings</DependentUpon>
-    </Compile>
     <Compile Include="SettingsAction.cs" />
     <Compile Include="SettingsForm.cs">
       <SubType>Form</SubType>
@@ -126,22 +120,12 @@
     <Compile Include="RibbonButtons.cs" />
     <Compile Include="SettingsJson.cs" />
     <Compile Include="SettingsLoader.cs" />
-    <Compile Include="StopwatchLogger.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="build.bat" />
-    <None Include="Properties\Callouts.settings">
-      <Generator>SettingsSingleFileGenerator</Generator>
-      <LastGenOutput>Callouts.Designer.cs</LastGenOutput>
-    </None>
     <None Include="Settings.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="SettingsForm.resx">
-      <DependentUpon>SettingsForm.cs</DependentUpon>
-    </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
