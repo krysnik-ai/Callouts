@@ -2,6 +2,8 @@
 # Set default behavior to automatically normalize line endings.
 ###############################################################################
 * text=auto
+# cmd.exe needs CRLF line endings in batch files.
+*.bat -text
 
 ###############################################################################
 # Set default behavior for command prompt diff.
