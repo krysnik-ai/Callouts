@@ -1,7 +1,6 @@
 ﻿using System;
 using System.IO;
 using System.Windows.Forms;
-using Newtonsoft.Json;
 
 namespace Eplan.EplAddIn.CalloutsT
 {
@@ -13,36 +12,10 @@ namespace Eplan.EplAddIn.CalloutsT
         {
             InitializeComponent();
             // Установим путь и сразу загрузим/создадим файл
-            this.tbPath.Text = GetDefaultPath();
+            this.tbPath.Text = SettingsLoader.GetEffectivePath();
             EnsureFileAndLoad(this.tbPath.Text);
         }
 
-        private string GetDefaultPath()
-        {
-            // 0) Если форма уже выбирала путь в этой сессии
-            if (!string.IsNullOrEmpty(SettingsLoader.OverrideSettingsPath))
-                return SettingsLoader.OverrideSettingsPath;
-
-            // 1) Путь из прошлой сессии (реестр)
-            var last = SettingsLoader.LoadLastPath();
-            if (!string.IsNullOrEmpty(last))
-                return last;
-
-            // 2) Рядом с DLL (если известен путь)
-            if (!string.IsNullOrEmpty(SettingsLoader.originalBasePath))
-            {
-                try
-                {
-                    var dllDir = Path.GetDirectoryName(SettingsLoader.originalBasePath);
-                    if (!string.IsNullOrEmpty(dllDir) && Directory.Exists(dllDir))
-                        return Path.Combine(dllDir, "settings.json");
-                }
-                catch { /* ignore */ }
-            }
-            // 3) Fallback — "Документы"
-            var documents = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
-            return Path.Combine(documents, "settings.json");
-        }
         /// <summary>
         /// Если каталог существует:
         ///   - и файл есть — загружаем;
@@ -76,13 +49,13 @@ namespace Eplan.EplAddIn.CalloutsT
                 if (File.Exists(path))
                 {
                     var json = File.ReadAllText(path);
-                    var loaded = JsonConvert.DeserializeObject<TurboSettings>(json);
+                    var loaded = SettingsJson.Parse(json);
                     _current = loaded ?? TurboSettings.GetDefault();
                 }
                 else
                 {
                     _current = TurboSettings.GetDefault();
-                    var json = JsonConvert.SerializeObject(_current, Formatting.Indented);
+                    var json = SettingsJson.Format(_current);
                     File.WriteAllText(path, json); // создаём новый файл по корректному пути
                 }
 
@@ -109,10 +82,7 @@ namespace Eplan.EplAddIn.CalloutsT
             {
                 sfd.Filter = "JSON файлы (*.json)|*.json|Все файлы (*.*)|*.*";
 
-                // если путь известен — использовать его каталог, иначе из поля
-                string baseDir = !string.IsNullOrEmpty(SettingsLoader.originalBasePath)
-                    ? Path.GetDirectoryName(SettingsLoader.originalBasePath)
-                    : SafeDirectoryFromPath(this.tbPath.Text);
+                string baseDir = SafeDirectoryFromPath(this.tbPath.Text);
 
                 sfd.InitialDirectory = Directory.Exists(baseDir)
                     ? baseDir
@@ -170,7 +140,7 @@ namespace Eplan.EplAddIn.CalloutsT
                     return;
                 }
 
-                var json = JsonConvert.SerializeObject(_current, Formatting.Indented);
+                var json = SettingsJson.Format(_current);
                 File.WriteAllText(path, json);
 
                 // Обновим «оригинальный путь»

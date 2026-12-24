@@ -8,7 +8,7 @@
 Responsible for EPLAN registration.
 
 Main responsibilities:
-- create the ribbon tab, group, and commands
+- add the buttons on load and remove them on unload (`RibbonButtons.cs`: the Callouts group on the standard Extensions tab, other tabs and groups are not touched)
 - select the icon depending on light or dark theme
 - enable load on startup
 - pass the original assembly path into the settings subsystem
@@ -50,9 +50,9 @@ Settings loading and path resolution layer.
 Main responsibilities:
 - determine the effective settings path
 - support an override path during the current session
-- restore the last path from Windows Registry
-- fall back to the add-in DLL folder
-- fall back to the Documents folder
+- restore the custom path from Windows Registry
+- use `%LocalAppData%\eplan.callouts\settings.json` by default and create it
+- copy the settings of an older version from the DLL folder once
 - load JSON
 - return default values on failure
 
@@ -66,6 +66,7 @@ Main responsibilities:
 - validate basic input
 - save settings back to JSON
 - remember the chosen path for future sessions
+- show the list of project layers (`LayerEditor.cs`, `ProjectLayers.cs`)
 
 ### 7. SettingsAction.cs
 Dedicated command for opening the settings dialog.
@@ -112,7 +113,6 @@ SettingsForm.cs
 SettingsLoader.cs
         |
         +--> current session override
-        +--> last path from registry
-        +--> settings.json near the DLL
-        +--> settings.json in Documents
+        +--> custom path from registry
+        +--> %LocalAppData%\eplan.callouts\settings.json
 ```

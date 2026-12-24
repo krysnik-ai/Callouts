@@ -21,7 +21,7 @@ namespace Eplan.EplAddIn.CalloutsT
             public void Dispose()
             {
                 _stopwatch.Stop();
-                File.AppendAllText(_logFile, $"{_label}: {_stopwatch.ElapsedMilliseconds} мс{Environment.NewLine}");
+                File.AppendAllText(_logFile, _label + ": " + _stopwatch.ElapsedMilliseconds + " мс" + Environment.NewLine);
             }
         #else
             public StopwatchLogger(string label, string logFile = "") { }

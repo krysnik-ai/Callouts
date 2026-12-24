@@ -4,7 +4,6 @@ using Eplan.EplApi.DataModel.E3D;
 using Eplan.EplApi.DataModel.Graphics;
 using Eplan.EplApi.EServices.Ged;
 using System;
-using System.Configuration;
 using System.Linq;
 using System.Windows.Forms;
 //Вызывается из Action6 и устанавливает выноску в позицию, указанную пользователем
@@ -50,7 +49,7 @@ namespace Eplan.EplAddIn.CalloutsT
                     .FirstOrDefault(l => l.Name == layer);
             if (targetLayer == null)
             {
-                new Decider().Decide(EnumDecisionType.eOkDecision, $"Слой '{layer}' не найден!", "Ошибка", EnumDecisionReturn.eOK, EnumDecisionReturn.eOK);
+                new Decider().Decide(EnumDecisionType.eOkDecision, "Слой '" + layer + "' не найден!", "Ошибка", EnumDecisionReturn.eOK, EnumDecisionReturn.eOK);
             }
             //Вычисление ширины выбранного элемента
             double ViewPartWidth = 0.0;

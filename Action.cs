@@ -51,7 +51,8 @@ namespace Eplan.EplAddIn.CalloutsT
                         double ViewPlacementScale = 1.0;
                         double ViewPlacementHeight = 0;
                         double ViewPlacementWidth = 0;
-                        if (ViewPlacementMap.TryGetValue(Interaction1.ISelectedViewPart, out ViewPlacement vp))
+                        ViewPlacement vp;
+                        if (ViewPlacementMap.TryGetValue(Interaction1.ISelectedViewPart, out vp))
                         {
                             String str = vp.Properties.DMG_VIEWPLACEMENT_SCALE;
                             string[] parts = str.Split(':');
@@ -88,8 +89,9 @@ namespace Eplan.EplAddIn.CalloutsT
             }
             catch (Exception ex)
             {
-                new Decider().Decide(EnumDecisionType.eOkDecision, $"Ошибка: {ex.Message} в {ex.Source}", "Ошибка", EnumDecisionReturn.eOK, EnumDecisionReturn.eOK);
-                BaseException exc = new BaseException($"Ошибка: {ex.Message} в {ex.Source}", MessageLevel.Error);
+                string message = "Ошибка: " + ex.Message + " в " + ex.Source;
+                new Decider().Decide(EnumDecisionType.eOkDecision, message, "Ошибка", EnumDecisionReturn.eOK, EnumDecisionReturn.eOK);
+                BaseException exc = new BaseException(message, MessageLevel.Error);
                 exc.FixMessage();
                 return false;
             }

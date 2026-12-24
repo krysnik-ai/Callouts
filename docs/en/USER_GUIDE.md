@@ -13,7 +13,7 @@ User explicitly chooses where the callout text should appear.
 Make sure that:
 
 - the add-in is loaded in EPLAN
-- the **Выноска** ribbon button is available
+- the **Выноска** button is available in the **Callouts** group of the **Extensions** tab
 - a valid model overview object is selected
 - the target graphical layer exists in the project
 - the required property name or property ID is configured in settings
@@ -61,7 +61,7 @@ Example:
 `2.5`
 
 ### Layer
-Name of the project layer used for the graphical callout lines.
+Name of the project layer used for the graphical callout lines. Type it or pick it: click the layer row, then the arrow button. A list of the layers of the open project appears, with descriptions and a search box.
 
 Example:  
 `EPLAN100`
@@ -71,9 +71,10 @@ Example:
 The add-in resolves the settings file in the following order:
 
 1. file explicitly chosen during the current session
-2. last saved path from registry
-3. `settings.json` next to the add-in DLL
-4. `settings.json` in the user's Documents folder
+2. custom path chosen in an earlier session (stored in the registry)
+3. default file `%LocalAppData%\eplan.callouts\settings.json`
+
+The default file is created automatically. On the first start after an older version, settings stored next to the DLL are copied into it. A file chosen in another place stays in use.
 
 ## Example JSON
 
@@ -95,7 +96,7 @@ Check that a valid model overview object is selected.
 Select the required element and run the command again.
 
 ### Error: target layer not found
-Open settings and verify the layer name. The layer must exist in the project.
+Open settings and pick the layer from the list. The layer must exist in the project.
 
 ### Callout text is too small or too large
 Adjust `FontSize` in settings.

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Drawing.Design;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -22,7 +23,8 @@ namespace Eplan.EplAddIn.CalloutsT
         public double FontSize { get; set; }
         
         [DisplayName("Слой")]
-        [Description("Имя слоя, куда попадут выноски")]
+        [Description("Имя слоя, куда попадут выноски. Впишите его или выберите из слоёв открытого проекта кнопкой со стрелкой")]
+        [Editor(typeof(LayerEditor), typeof(UITypeEditor))]
         public string Layer { get; set; }
        
 

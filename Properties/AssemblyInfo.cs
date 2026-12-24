@@ -30,6 +30,9 @@ using System.Runtime.InteropServices;
 //      Номер сборки
 //      Редакция
 //
-[assembly: AssemblyVersion("1.0.0.1")]
-[assembly: AssemblyFileVersion("1.0.0.3")]
+[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyFileVersion("1.1.0.0")]
 [assembly: NeutralResourcesLanguage("ru")]
+#if EPLAN_SIGNED
+[assembly: Eplan.EplApi.Starter.EplanSignedAssembly(true)]
+#endif

@@ -12,6 +12,10 @@
     <TargetFrameworkVersion>v4.8.1</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <Deterministic>true</Deterministic>
+    <!-- EPLAN Bin folder. Another version: msbuild /p:EplanBin="C:\...\Bin" -->
+    <EplanBin Condition="'$(EplanBin)' == ''">C:\Program Files\2026\EPLAN\Platform\2026.0.3\Bin</EplanBin>
+    <!-- C# 5: the same code is compiled by build.bat with the compiler shipped with Windows. -->
+    <LangVersion>5</LangVersion>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -38,7 +42,6 @@
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <DebugType>full</DebugType>
     <PlatformTarget>x64</PlatformTarget>
-    <LangVersion>7.3</LangVersion>
     <ErrorReport>prompt</ErrorReport>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
@@ -47,48 +50,44 @@
     <Optimize>true</Optimize>
     <DebugType>pdbonly</DebugType>
     <PlatformTarget>x64</PlatformTarget>
-    <LangVersion>7.3</LangVersion>
     <ErrorReport>prompt</ErrorReport>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Eplan.EplApi.AFu, Version=1.0.0.0, Culture=neutral, PublicKeyToken=57aaa27e22f7b107, processorArchitecture=AMD64">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>C:\Program Files\EPLAN2025\Platform\2025.0.3\Bin\Eplan.EplApi.AFu.dll</HintPath>
+      <HintPath>$(EplanBin)\Eplan.EplApi.AFu.dll</HintPath>
     </Reference>
     <Reference Include="Eplan.EplApi.Baseu, Version=1.0.0.0, Culture=neutral, PublicKeyToken=57aaa27e22f7b107, processorArchitecture=AMD64">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>C:\Program Files\EPLAN2025\Platform\2025.0.3\Bin\Eplan.EplApi.Baseu.dll</HintPath>
+      <HintPath>$(EplanBin)\Eplan.EplApi.Baseu.dll</HintPath>
     </Reference>
     <Reference Include="Eplan.EplApi.DataModelu, Version=1.0.0.0, Culture=neutral, PublicKeyToken=57aaa27e22f7b107, processorArchitecture=AMD64">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>C:\Program Files\EPLAN2025\Platform\2025.0.3\Bin\Eplan.EplApi.DataModelu.dll</HintPath>
+      <HintPath>$(EplanBin)\Eplan.EplApi.DataModelu.dll</HintPath>
     </Reference>
     <Reference Include="Eplan.EplApi.EServicesu, Version=1.0.0.0, Culture=neutral, PublicKeyToken=57aaa27e22f7b107, processorArchitecture=AMD64">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>C:\Program Files\EPLAN2025\Platform\2025.0.3\Bin\Eplan.EplApi.EServicesu.dll</HintPath>
+      <HintPath>$(EplanBin)\Eplan.EplApi.EServicesu.dll</HintPath>
     </Reference>
     <Reference Include="Eplan.EplApi.Guiu, Version=1.0.0.0, Culture=neutral, PublicKeyToken=57aaa27e22f7b107, processorArchitecture=AMD64">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>C:\Program Files\EPLAN2025\Platform\2025.0.3\Bin\Eplan.EplApi.Guiu.dll</HintPath>
+      <HintPath>$(EplanBin)\Eplan.EplApi.Guiu.dll</HintPath>
     </Reference>
     <Reference Include="Eplan.EplApi.HEServicesu, Version=1.0.0.0, Culture=neutral, PublicKeyToken=57aaa27e22f7b107, processorArchitecture=AMD64">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>C:\Program Files\EPLAN2025\Platform\2025.0.3\Bin\Eplan.EplApi.HEServicesu.dll</HintPath>
+      <HintPath>$(EplanBin)\Eplan.EplApi.HEServicesu.dll</HintPath>
     </Reference>
     <Reference Include="Eplan.EplApi.MasterDatau, Version=1.0.0.0, Culture=neutral, PublicKeyToken=57aaa27e22f7b107, processorArchitecture=AMD64">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>C:\Program Files\EPLAN2025\Platform\2025.0.3\Bin\Eplan.EplApi.MasterDatau.dll</HintPath>
+      <HintPath>$(EplanBin)\Eplan.EplApi.MasterDatau.dll</HintPath>
     </Reference>
     <Reference Include="Eplan.EplApi.Starteru, Version=1.0.0.0, Culture=neutral, PublicKeyToken=57aaa27e22f7b107, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>C:\Program Files\EPLAN2025\Platform\2025.0.3\Bin\Eplan.EplApi.Starteru.dll</HintPath>
+      <HintPath>$(EplanBin)\Eplan.EplApi.Starteru.dll</HintPath>
     </Reference>
     <Reference Include="Eplan.EplApi.Systemu, Version=1.0.0.0, Culture=neutral, PublicKeyToken=57aaa27e22f7b107, processorArchitecture=AMD64">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>C:\Program Files\EPLAN2025\Platform\2025.0.3\Bin\Eplan.EplApi.Systemu.dll</HintPath>
-    </Reference>
-    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
-      <HintPath>packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+      <HintPath>$(EplanBin)\Eplan.EplApi.Systemu.dll</HintPath>
     </Reference>
     <Reference Include="PresentationCore" />
     <Reference Include="System" />
@@ -101,6 +100,7 @@
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System.Data" />
     <Reference Include="System.Net.Http" />
+    <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
@@ -121,11 +121,15 @@
     <Compile Include="SettingsForm.Designer.cs">
       <DependentUpon>SettingsForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="LayerEditor.cs" />
+    <Compile Include="ProjectLayers.cs" />
+    <Compile Include="RibbonButtons.cs" />
+    <Compile Include="SettingsJson.cs" />
     <Compile Include="SettingsLoader.cs" />
     <Compile Include="StopwatchLogger.cs" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="packages.config" />
+    <None Include="build.bat" />
     <None Include="Properties\Callouts.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Callouts.Designer.cs</LastGenOutput>

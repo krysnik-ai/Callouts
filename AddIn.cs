@@ -52,31 +52,20 @@ namespace Eplan.EplAddIn.CalloutsT
                                             "<ellipse cx=\"14.030966\" cy=\"1.9473939\" rx=\"1.6830084\" ry=\"1.625157\" style=\"fill:#ff0000;fill-opacity:1;stroke-width:1.74266\" />" +
                                     "</svg>";
             }
-            var ribbonBar = new RibbonBar();
-            var tab = ribbonBar.AddTab("AddIns");
-            var commandGroup = tab.AddCommandGroup("Callouts");
-            // Третья кнопка выноска с указанием координат
-            RibbonIcon ribbonIconCallout = ribbonBar.AddIcon(svgContentCallout);
-            RibbonCommandInfo ribbonCommandInfoCalloutFreePosition = new RibbonCommandInfo("Выноска", "Callout")
+            using (var ribbonBar = new RibbonBar(true))
             {
-                Tooltip = "Добавить свойство на выноске с указанием позиции выноски",
-                Description = "Для одного выделенного элемента обзора модели добавляется свойства, содержащее значение свойства на отдельной выноске",
-                Icon = ribbonIconCallout,
-                IndexButtonPosition = 0
-            };
-            commandGroup.AddCommand(ribbonCommandInfoCalloutFreePosition);
-            commandGroup.AddCommand("Настройки", "OpenSettings");
+                RibbonButtons.Add(ribbonBar, svgContentCallout);
+            }
             bLoadOnStart = true;
             return true;
         }
 
         public bool OnUnregister()
         {
-            var ribbonBar = new RibbonBar();
-            var tab = ribbonBar.GetTab("AddIns");
-            var commandGroup = tab.GetCommandGroup("Callouts");
-            commandGroup.Remove();
-            tab.Remove();
+            using (var ribbonBar = new RibbonBar(true))
+            {
+                RibbonButtons.Remove(ribbonBar);
+            }
             return true;
         }
         public void OnBeforeInit(string strOriginalAssemblyPath)
